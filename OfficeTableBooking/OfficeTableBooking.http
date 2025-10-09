@@ -1,0 +1,81 @@
+@OfficeTableBooking_HostAddress = http://localhost:5218
+@ContentType = application/json
+
+### Health Check
+GET {{OfficeTableBooking_HostAddress}}/health
+Accept: {{ContentType}}
+
+### Get All Locations
+GET {{OfficeTableBooking_HostAddress}}/api/locations
+Accept: {{ContentType}}
+
+### Get Location by ID
+GET {{OfficeTableBooking_HostAddress}}/api/locations/1
+Accept: {{ContentType}}
+
+### Get Tables for Location
+GET {{OfficeTableBooking_HostAddress}}/api/locations/1/tables
+Accept: {{ContentType}}
+
+### Check Table Availability
+POST {{OfficeTableBooking_HostAddress}}/api/bookings/availability
+Content-Type: {{ContentType}}
+
+{
+  "locationId": 1,
+  "date": "2024-10-07"
+}
+
+### Create a Booking
+POST {{OfficeTableBooking_HostAddress}}/api/bookings
+Content-Type: {{ContentType}}
+
+{
+  "tableId": 1,
+  "userId": "user123",
+  "userName": "John Doe",
+  "userEmail": "john.doe@company.com",
+  "startTime": "2024-10-07T09:00:00Z",
+  "endTime": "2024-10-07T11:00:00Z",
+  "notes": "Team standup meeting"
+}
+
+### Get User Bookings
+GET {{OfficeTableBooking_HostAddress}}/api/bookings/user/user123
+Accept: {{ContentType}}
+
+### Get Booking by ID
+GET {{OfficeTableBooking_HostAddress}}/api/bookings/1
+Accept: {{ContentType}}
+
+### Cancel a Booking
+PUT {{OfficeTableBooking_HostAddress}}/api/bookings/1/cancel?userId=user123
+Content-Type: {{ContentType}}
+
+### Create Another Booking (Different User)
+POST {{OfficeTableBooking_HostAddress}}/api/bookings
+Content-Type: {{ContentType}}
+
+{
+  "tableId": 2,
+  "userId": "jane_smith",
+  "userName": "Jane Smith",
+  "userEmail": "jane.smith@company.com",
+  "startTime": "2024-10-07T14:00:00Z",
+  "endTime": "2024-10-07T16:00:00Z",
+  "notes": "Project planning session"
+}
+
+### Try to Create Conflicting Booking (Should Fail)
+POST {{OfficeTableBooking_HostAddress}}/api/bookings
+Content-Type: {{ContentType}}
+
+{
+  "tableId": 1,
+  "userId": "conflict_user",
+  "userName": "Conflict User",
+  "userEmail": "conflict@company.com",
+  "startTime": "2024-10-07T10:00:00Z",
+  "endTime": "2024-10-07T12:00:00Z",
+  "notes": "This should fail due to overlap"
+}
