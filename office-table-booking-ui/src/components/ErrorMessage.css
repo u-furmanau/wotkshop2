@@ -1,0 +1,54 @@
+/* Error Message Styles */
+.error-message-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #ffeaea;
+  border: 1px solid #ffcdd2;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.error-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.error-content {
+  flex: 1;
+}
+
+.error-title {
+  margin: 0 0 0.5rem 0;
+  color: #d32f2f;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.error-details {
+  margin: 0 0 1rem 0;
+  color: #c62828;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.retry-button {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: #c62828;
+}
+
+.retry-button:focus {
+  outline: 2px solid #d32f2f;
+  outline-offset: 2px;
+}
